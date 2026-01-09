@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Living Room Designer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="description" content="A 3D interactive home design application using Three.js">
+</head>
+
+<body>
+    <div id="app"></div>
+
+    <div id="ui-container">
+        <header>
+            <h1>Living Room Designer</h1>
+            <p>Design your dream space</p>
+        </header>
+
+        <div id="controls-panel">
+            <div class="section-title">Furniture</div>
+            <div class="button-group">
+                <button id="add-sofa-btn" class="icon-btn" title="Add Sofa">
+                    <span class="icon">🛋️</span> <span>Sofa</span>
+                </button>
+                <button id="add-table-btn" class="icon-btn" title="Add Table">
+                    <span class="icon">🪵</span> <span>Table</span>
+                </button>
+                <button id="add-chair-btn" class="icon-btn" title="Add Chair">
+                    <span class="icon">🪑</span> <span>Chair</span>
+                </button>
+            </div>
+
+            <div class="section-title">Room Settings</div>
+            <div class="button-group">
+                <select id="room-size-select"
+                    style="width: 100%; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                    <option value="small">Small (10x10)</option>
+                    <option value="medium" selected>Medium (20x20)</option>
+                    <option value="large">Large (30x30)</option>
+                </select>
+            </div>
+
+            <div class="section-title">Actions</div>
+            <div class="button-group">
+                <button id="reset-btn" class="secondary-btn">Reset Room</button>
+            </div>
+        </div>
+
+        <div id="properties-panel" class="hidden">
+            <div class="section-title">Selected Item</div>
+            <div class="property-row">
+                <label for="color-picker">Color</label>
+                <input type="color" id="color-picker" value="#ffffff">
+            </div>
+            <div class="property-row">
+                <label>Actions</label>
+                <button id="delete-btn" class="danger-btn">Delete</button>
+            </div>
+            <p class="hint">Drag to move • Click to select</p>
+        </div>
+    </div>
+
+    <!-- ES Module Shims for better compatibility if needed, but modern browsers support modules -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>
